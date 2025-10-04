@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="manifest" href="manifest.json" />
+<title>備忘錄（PWA）</title>
+<style>
+  :root { --bg:#f6f6f8; --card:#fff; --ink:#111; --muted:#667; --accent:#ffcc00; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto; background:var(--bg); color:var(--ink); }
+  .app{ display:flex; height:100dvh; }
+  .list{ width:360px; max-width:45%; border-right:1px solid #e8e8ee; background:#fafafb; overflow:auto; }
+  .editor{ flex:1; display:flex; flex-direction:column; }
+  header{ padding:12px 14px; font-weight:600; position:sticky; top:0; background:#fafafb; z-index:1; }
+  .row{ padding:12px 14px; border-bottom:1px solid #eee; cursor:pointer; background:#fff; }
+  .row .title{ font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row .meta{ font-size:12px; color:var(--muted); margin-top:4px; display:flex; gap:8px; align-items:center; }
+  .toolbar{ display:flex; gap:8px; padding:10px; border-bottom:1px solid #eee; background:#fff; }
+  .toolbar input[type="text"]{ flex:1; padding:8px 10px; border:1px solid #ddd; border-radius:10px; }
+  .titlebox{ padding:12px 14px; font-size:18px; border:none; outline:none; border-bottom:1px solid #eee; background:#fff; }
+  .content{ flex:1; padding:14px; background:#fff; outline:none; overflow:auto; }
+  .pill{ padding:4px 8px; border-radius:999px; background:#ffe680; font-size:12px; }
+  .ghost{ opacity:.7 }
+  .fab{ position:fixed; right:16px; bottom:16px; background:var(--accent); color:#000; border:none; border-radius:50%; width:56px; height:56px; font-size:28px; }
+  .muted{ color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="list">
+    <header>備忘錄</header>
+    <div class="toolbar">
+      <input id="q" type="text" placeholder="搜尋標題、內容或標籤…" />
+      <button id="pinFilter" title="只看置頂">📌</button>
+    </div>
+    <div id="notes"></div>
+    <div class="muted" style="padding:10px 14px;">離線可用，恢復連線後會自動同步。</div>
+  </aside>
+  <main class="editor">
+    <input id="title" class="titlebox" placeholder="標題" />
+    <div id="content" class="content" contenteditable="true" placeholder="寫點什麼…"></div>
+    <div class="toolbar">
+      <input id="tags" type="text" placeholder="#標籤 以逗號分隔（例：工作,靈感）" />
+      <button id="save">儲存</button>
+      <button id="del" class="ghost">刪除</button>
+      <button id="pin">📌 置頂/取消</button>
+    </div>
+  </main>
+</div>
+<button class="fab" id="new" title="新增備忘錄">＋</button>
+<script src="app.js"></script>
+<script> if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); } </script>
+</body>
+</html>

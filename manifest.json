@@ -1,0 +1,9 @@
+{
+  "name": "備忘錄（PWA）",
+  "short_name": "備忘錄",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f6f8",
+  "theme_color": "#ffcc00",
+  "icons": []
+}
